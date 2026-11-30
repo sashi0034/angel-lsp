@@ -346,6 +346,10 @@ export class SymbolScope {
             return alreadyExists;
         }
 
+        if (alreadyExists.overloadList.includes(symbol)) {
+            return undefined;
+        }
+
         // Functions can be added as overloads
         alreadyExists.pushOverload(symbol);
     }
